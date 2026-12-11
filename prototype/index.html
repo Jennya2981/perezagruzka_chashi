@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТВОЯ ПЕРЕЗАГРУЗКА — звуковой массаж тибетскими чашами</title>
+<meta name="description" content="Сеансы звукового массажа поющими тибетскими чашами. Глубокое расслабление, снятие напряжения, мягкое восстановление нервной системы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16294A;
+    --navy-deep:#101F3A;
+    --sage:#A9B7A5;
+    --champagne:#C6A878;
+    --ivory:#F4F1EA;
+    --mist:#DCE5E9;
+    --steel:#718397;
+    --white:#FFFFFF;
+
+    --ff-display:'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --ff-body:'Manrope', 'Helvetica Neue', Arial, sans-serif;
+
+    --wrap:1240px;
+    --pad:clamp(20px, 5vw, 64px);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--navy);
+    font-family:var(--ff-body);
+    font-weight:300;
+    font-size:16px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  h1,h2,h3{font-family:var(--ff-display);font-weight:300;line-height:1.08;margin:0;letter-spacing:.01em}
+  p{margin:0}
+  ::selection{background:var(--champagne);color:var(--navy)}
+
+  .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+  .eyebrow{
+    font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--champagne);display:flex;align-items:center;gap:14px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+  .eyebrow--center{justify-content:center}
+  .eyebrow--center::after{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+
+  .display-xl{font-size:clamp(38px, 5.1vw, 72px)}
+  .display-l{font-size:clamp(32px, 4.2vw, 54px)}
+  .lead{font-size:clamp(16px,1.35vw,18px);line-height:1.8;color:var(--steel)}
+  .serif-italic{font-style:italic;color:var(--champagne)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 30px;border-radius:2px;
+    font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    transition:.35s var(--ease);white-space:nowrap;
+  }
+  .btn--gold{background:var(--champagne);color:var(--navy)}
+  .btn--gold:hover{background:#d3b78c;transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(198,168,120,.9)}
+  .btn--ghost{border:1px solid rgba(198,168,120,.5);color:var(--champagne)}
+  .btn--ghost:hover{border-color:var(--champagne);background:rgba(198,168,120,.1);transform:translateY(-2px)}
+  .btn--navy{background:var(--navy);color:var(--ivory)}
+  .btn--navy:hover{background:var(--navy-deep);transform:translateY(-2px);box-shadow:0 16px 34px -16px rgba(22,41,74,.6)}
+
+  /* ---------- header ---------- */
+  .header{
+    position:fixed;inset:0 0 auto 0;z-index:60;
+    transition:background .4s var(--ease), box-shadow .4s var(--ease), padding .4s var(--ease);
+    padding:22px 0;
+  }
+  .header__inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{width:52px;height:auto;filter:brightness(1.1) drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+  .brand__text{display:flex;flex-direction:column;line-height:1.15}
+  .brand__text b{
+    font-family:var(--ff-display);font-weight:400;font-size:17px;letter-spacing:.18em;
+    color:var(--champagne);text-transform:uppercase;
+  }
+  .brand__text span{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,241,234,.6)}
+
+  .nav{display:flex;align-items:center;gap:34px}
+  .nav a{
+    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.78);
+    position:relative;padding-block:4px;transition:color .3s;
+  }
+  .nav a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--champagne);
+    transition:width .35s var(--ease);
+  }
+  .nav a:hover{color:var(--ivory)}
+  .nav a:hover::after{width:100%}
+
+  .header--solid{background:rgba(22,41,74,.94);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(198,168,120,.18);padding:14px 0}
+
+  .burger{display:none;width:44px;height:44px;position:relative}
+  .burger i{position:absolute;left:11px;width:22px;height:1px;background:var(--ivory);transition:.35s var(--ease)}
+  .burger i:nth-child(1){top:17px}
+  .burger i:nth-child(2){top:23px}
+  .burger i:nth-child(3){top:29px}
+  .burger.is-open i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger.is-open i:nth-child(2){opacity:0}
+  .burger.is-open i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  .mobile-menu{
+    position:fixed;inset:0;z-index:55;background:var(--navy-deep);
+    display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);
+    opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s;
+  }
+  .mobile-menu.is-open{opacity:1;visibility:visible}
+  .mobile-menu a{
+    font-family:var(--ff-display);font-size:clamp(26px,7vw,36px);color:var(--ivory);
+    padding:12px 0;border-bottom:1px solid rgba(198,168,120,.18);
+  }
+  .mobile-menu .btn{margin-top:32px;align-self:stretch;white-space:normal;padding:18px 16px;letter-spacing:.1em;font-size:11px;text-align:center}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;background:var(--navy);color:var(--ivory);
+    padding:clamp(120px,15vw,170px) 0 clamp(64px,8vw,100px);overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 600px at 78% 22%, rgba(198,168,120,.16), transparent 62%),
+      radial-gradient(700px 700px at 8% 92%, rgba(169,183,165,.13), transparent 65%),
+      linear-gradient(180deg,#1A2F53 0%, var(--navy) 45%, var(--navy-deep) 100%);
+  }
+  .hero__spiral{
+    position:absolute;top:50%;left:50%;width:min(1180px,120vw);aspect-ratio:1;
+    transform:translate(-50%,-50%);opacity:.055;pointer-events:none;
+  }
+  .hero__grid{
+    position:relative;display:grid;grid-template-columns:1.05fr .95fr;
+    gap:clamp(30px,5vw,70px);align-items:center;
+  }
+  .hero h1{margin:24px 0 0}
+  .hero h1 em{
+    font-style:italic;color:var(--champagne);display:block;
+    font-size:.62em;margin-top:.16em;letter-spacing:.005em;
+  }
+  .hero__lead{margin-top:26px;max-width:46ch;color:rgba(244,241,234,.72)}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .hero__meta{
+    display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:42px;padding-top:26px;
+    border-top:1px solid rgba(198,168,120,.22);
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.55);
+  }
+  .hero__meta span{display:flex;align-items:center;gap:9px}
+  .hero__meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--champagne);opacity:.85}
+
+  .hero__media{position:relative}
+  .hero__media-frame{
+    position:relative;border-radius:190px 190px 4px 4px;overflow:hidden;
+    box-shadow:0 50px 90px -40px rgba(0,0,0,.7);
+  }
+  .hero__media-frame img{width:100%;height:clamp(420px,52vw,600px);object-fit:cover;object-position:52% 40%}
+  .hero__media-frame::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(22,41,74,0) 45%, rgba(22,41,74,.55) 100%);
+  }
+  .hero__ring{
+    position:absolute;inset:-22px -22px 46px -22px;border:1px solid rgba(198,168,120,.3);
+    border-radius:200px 200px 4px 4px;pointer-events:none;
+  }
+  .hero__badge{
+    position:absolute;left:-18px;bottom:34px;z-index:2;
+    background:rgba(16,31,58,.82);backdrop-filter:blur(10px);
+    border:1px solid rgba(198,168,120,.34);padding:16px 22px;border-radius:2px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .hero__badge b{font-family:var(--ff-display);font-size:30px;font-weight:400;color:var(--champagne);line-height:1}
+  .hero__badge span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.62);line-height:1.5;max-width:110px}
+
+  /* ---------- stats ---------- */
+  .stats{background:var(--navy-deep);color:var(--ivory);border-top:1px solid rgba(198,168,120,.16)}
+  .stats__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(198,168,120,.16)}
+  .stats__item{background:var(--navy-deep);padding:38px clamp(16px,2.4vw,34px);text-align:center}
+  .stats__item b{
+    display:block;font-family:var(--ff-display);font-weight:300;font-size:clamp(30px,3.4vw,42px);
+    color:var(--champagne);line-height:1;
+  }
+  .stats__item span{display:block;margin-top:10px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,234,.5)}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  section[id]{scroll-margin-top:88px}
+  .section{padding:clamp(70px,9vw,120px) 0}
+  .section--ivory{background:var(--ivory)}
+  .section--white{background:var(--white)}
+  .section--mist{background:var(--mist)}
+  .section--navy{background:var(--navy);color:var(--ivory)}
+  .section-head{max-width:640px}
+  .section-head h2{margin:20px 0 0}
+  .section-head p{margin-top:20px}
+
+  /* ---------- about ---------- */
+  .about__grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(36px,6vw,88px);align-items:center}
+  .about__media{position:relative}
+  .about__media img{
+    width:100%;height:clamp(380px,42vw,520px);object-fit:cover;border-radius:2px;
+    box-shadow:0 40px 70px -45px rgba(22,41,74,.55);
+  }
+  .about__media::before{
+    content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--champagne);opacity:.5;border-radius:2px;z-index:-1;
+  }
+  .about__quote{
+    margin-top:34px;padding-left:24px;border-left:1px solid var(--champagne);
+    font-family:var(--ff-display);font-style:italic;font-size:clamp(19px,2vw,23px);
+    line-height:1.5;color:var(--navy);opacity:.85;
+  }
+  .about__list{list-style:none;padding:0;margin:38px 0 0;display:grid;gap:22px}
+  .about__list li{display:flex;gap:18px;align-items:flex-start}
+  .about__list svg{flex:0 0 34px;width:34px;height:34px;color:var(--sage)}
+  .about__list b{display:block;font-weight:500;font-size:14.5px;letter-spacing:.02em;margin-bottom:3px}
+  .about__list p{font-size:14px;line-height:1.65;color:var(--steel)}
+
+  /* ---------- services ---------- */
+  .services__head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .services__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+  .card{
+    background:var(--white);padding:34px 28px 30px;border-radius:2px;position:relative;
+    display:flex;flex-direction:column;gap:14px;
+    transition:.45s var(--ease);border:1px solid transparent;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(22,41,74,.3);border-color:rgba(198,168,120,.4)}
+  .card__num{font-size:10px;letter-spacing:.22em;color:var(--champagne);text-transform:uppercase}
+  .card h3{font-size:clamp(21px,1.9vw,25px);line-height:1.22;margin-top:4px}
+  .card p{font-size:13.5px;line-height:1.65;color:var(--steel);flex:1}
+  .card__foot{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding-top:18px;border-top:1px solid rgba(22,41,74,.1);margin-top:6px;
+  }
+  .card__foot b{font-family:var(--ff-display);font-size:24px;font-weight:400;color:var(--navy)}
+  .card__foot span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+  .card--accent{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+  .card--accent h3{color:var(--ivory)}
+  .card--accent p{color:rgba(244,241,234,.66)}
+  .card--accent .card__foot{border-color:rgba(198,168,120,.28)}
+  .card--accent .card__foot b{color:var(--champagne)}
+  .card--accent .card__foot span{color:rgba(244,241,234,.5)}
+  .card__tag{
+    position:absolute;top:-1px;right:22px;background:var(--champagne);color:var(--navy);
+    font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;font-weight:600;
+  }
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px}
+  .step{padding:0 clamp(14px,2vw,28px);position:relative}
+  .step + .step{border-left:1px solid rgba(198,168,120,.24)}
+  .step b{
+    font-family:var(--ff-display);font-size:44px;font-weight:300;color:rgba(198,168,120,.55);
+    line-height:1;display:block;
+  }
+  .step h3{font-size:20px;margin:16px 0 10px;color:var(--ivory)}
+  .step p{font-size:13.5px;line-height:1.7;color:rgba(244,241,234,.6)}
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-top:52px;
+    grid-auto-rows:clamp(240px, 26vw, 360px);
+  }
+  .gallery button{
+    position:relative;overflow:hidden;border-radius:2px;display:block;padding:0;background:var(--navy);
+  }
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease), opacity .5s}
+  .gallery button::after{
+    content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(16,31,58,.55));
+    opacity:0;transition:opacity .45s;
+  }
+  .gallery button:hover img{transform:scale(1.05)}
+  .gallery button:hover::after{opacity:1}
+
+  .lightbox{
+    position:fixed;inset:0;z-index:90;background:rgba(16,31,58,.95);backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;padding:5vw;
+    opacity:0;visibility:hidden;transition:.35s var(--ease);
+  }
+  .lightbox.is-open{opacity:1;visibility:visible}
+  .lightbox img{max-width:min(900px,92vw);max-height:86vh;object-fit:contain;border:1px solid rgba(198,168,120,.35)}
+  .lightbox__close{position:absolute;top:24px;right:30px;font-size:34px;line-height:1;color:var(--champagne)}
+
+  /* ---------- quotes ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+  .quote{background:var(--ivory);padding:34px 30px;border-radius:2px;border-top:1px solid rgba(198,168,120,.55)}
+  .quote p{
+    font-family:var(--ff-display);font-size:19px;line-height:1.55;font-style:italic;color:var(--navy);
+  }
+  .quote footer{margin-top:24px;display:flex;align-items:center;gap:12px}
+  .quote footer::before{content:"";width:24px;height:1px;background:var(--champagne)}
+  .quote cite{font-style:normal;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
+
+  /* ---------- faq ---------- */
+  .faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(36px,6vw,80px);align-items:start}
+  .faq__list{margin-top:0}
+  .faq__item{border-bottom:1px solid rgba(22,41,74,.14)}
+  .faq__q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:24px 0;text-align:left;font-family:var(--ff-display);font-size:clamp(19px,2vw,23px);
+    color:var(--navy);transition:color .3s;
+  }
+  .faq__q:hover{color:var(--champagne)}
+  .faq__item.is-open .faq__q{color:var(--navy)}
+  .faq__q i{position:relative;flex:0 0 16px;width:16px;height:16px;transition:transform .4s var(--ease)}
+  .faq__q i::before,.faq__q i::after{
+    content:"";position:absolute;background:var(--champagne);transition:.4s var(--ease);
+  }
+  .faq__q i::before{left:0;top:7.5px;width:16px;height:1px}
+  .faq__q i::after{left:7.5px;top:0;width:1px;height:16px}
+  .faq__item.is-open .faq__q i::after{transform:rotate(90deg);opacity:0}
+  .faq__a{overflow:hidden;max-height:0;transition:max-height .45s var(--ease)}
+  .faq__a p{padding:0 40px 26px 0;font-size:14.5px;line-height:1.75;color:var(--steel)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--navy);color:var(--ivory);overflow:hidden}
+  .contact::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(700px 500px at 88% 10%, rgba(198,168,120,.14), transparent 60%),
+      radial-gradient(600px 600px at 0% 100%, rgba(169,183,165,.1), transparent 62%);
+  }
+  .contact__grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
+  .contact h2{margin:20px 0 0}
+  .contact__info{display:grid;gap:26px;margin-top:40px}
+  .contact__info div{display:grid;gap:5px}
+  .contact__info dt{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(198,168,120,.85)}
+  .contact__info dd{margin:0;font-family:var(--ff-display);font-size:21px;color:var(--ivory)}
+  .contact__info dd a:hover{color:var(--champagne)}
+
+  .form{
+    background:rgba(255,255,255,.035);border:1px solid rgba(198,168,120,.26);
+    padding:clamp(26px,3.4vw,40px);border-radius:2px;backdrop-filter:blur(6px);
+  }
+  .form h3{font-size:26px;margin-bottom:8px}
+  .form__body > p{font-size:13px;line-height:1.6;color:rgba(244,241,234,.55);margin-bottom:26px}
+  .field{display:grid;gap:8px;margin-bottom:18px}
+  .field label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,234,.55)}
+  .field input,.field select,.field textarea{
+    width:100%;background:transparent;border:0;border-bottom:1px solid rgba(198,168,120,.34);
+    padding:10px 0;color:var(--ivory);font-family:var(--ff-body);font-size:15px;font-weight:300;
+    transition:border-color .3s;border-radius:0;
+  }
+  .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--champagne) 50%),linear-gradient(135deg,var(--champagne) 50%,transparent 50%);background-position:calc(100% - 8px) 20px,calc(100% - 3px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .field select option{background:var(--navy);color:var(--ivory)}
+  .field textarea{resize:vertical;min-height:64px}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(244,241,234,.3)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--champagne)}
+  .form .btn{width:100%;margin-top:10px}
+  .form__note{font-size:11px;line-height:1.6;color:rgba(244,241,234,.38);margin-top:14px}
+  .form__ok{
+    display:none;padding:26px 0;text-align:center;
+  }
+  .form__ok b{display:block;font-family:var(--ff-display);font-size:26px;color:var(--champagne);font-weight:400}
+  .form__ok span{font-size:13.5px;color:rgba(244,241,234,.6)}
+  .form.is-sent .form__body{display:none}
+  .form.is-sent .form__ok{display:block}
+
+  /* ---------- footer ---------- */
+  .footer{background:var(--navy-deep);color:rgba(244,241,234,.55);padding:52px 0 34px}
+  .footer__top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(198,168,120,.16)}
+  .footer__nav{display:flex;gap:26px;flex-wrap:wrap}
+  .footer__nav a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:color .3s}
+  .footer__nav a:hover{color:var(--champagne)}
+  .footer__bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;font-size:11.5px}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.is-in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1024px){
+    .nav{display:none}
+    .burger{display:block}
+    .hero__grid{grid-template-columns:1fr;gap:48px}
+    .hero__media{max-width:520px;margin-inline:auto;width:100%}
+    .hero__media-frame img{height:clamp(380px,70vw,520px)}
+    .about__grid{grid-template-columns:1fr;gap:48px}
+    .about__media{order:-1}
+    .services__grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr);gap:38px 0}
+    .step:nth-child(3){border-left:0}
+    .quotes{grid-template-columns:1fr}
+    .faq{grid-template-columns:1fr}
+    .contact__grid{grid-template-columns:1fr}
+    .stats__grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .header{padding:14px 0}
+    .header__inner{gap:12px}
+    .header__inner > .btn{display:none}
+    .brand img{width:42px}
+    .brand__text b{font-size:14px;letter-spacing:.14em}
+    .brand__text span{font-size:7px}
+    .hero{padding-top:118px}
+    .hero__actions .btn{flex:1 1 100%}
+    .services__grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{border-left:0 !important;padding:0 0 0 0}
+    .step + .step{border-top:1px solid rgba(198,168,120,.2);padding-top:26px}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(180px,40vw,260px)}
+    .gallery button:first-child{grid-column:1/-1}
+    .hero__badge{left:8px;bottom:16px;padding:12px 16px}
+    .hero__badge b{font-size:24px}
+    .footer__top{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="wrap header__inner">
+    <a href="#top" class="brand" aria-label="Твоя перезагрузка — на главную">
+      <img src="assets/mark.png" alt="">
+      <span class="brand__text">
+        <b>Твоя перезагрузка</b>
+        <span>звук · тело · тишина</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#about">О практике</a>
+      <a href="#formats">Форматы</a>
+      <a href="#process">Как проходит</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+
+    <a href="#booking" class="btn btn--ghost" style="padding:12px 22px">Записаться</a>
+
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobileMenu">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">О практике</a>
+  <a href="#formats">Форматы</a>
+  <a href="#process">Как проходит</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#faq">Вопросы</a>
+  <a href="#booking" class="btn btn--gold">Записаться на сеанс</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="hero__spiral" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+      <g stroke="#C6A878" stroke-width="1">
+        <circle cx="400" cy="400" r="120"/><circle cx="400" cy="400" r="190"/>
+        <circle cx="400" cy="400" r="260"/><circle cx="400" cy="400" r="330"/>
+        <path d="M400 400c0-66 54-120 120-120s120 54 120 120-54 120-120 120-120-54-120-120"/>
+      </g>
+    </svg>
+
+    <div class="wrap hero__grid">
+      <div class="hero__content">
+        <p class="eyebrow">Звуковой массаж · Тибетские чаши</p>
+        <h1 class="display-xl">
+          Твоя<br>перезагрузка
+          <em>начинается с тишины</em>
+        </h1>
+        <p class="hero__lead lead">
+          Сеансы звукового массажа поющими чашами. Глубокое расслабление, снятие
+          напряжения и мягкое восстановление нервной системы — в спокойном ритме вашего тела.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#booking" class="btn btn--gold">Записаться на сеанс</a>
+          <a href="#process" class="btn btn--ghost">Как проходит</a>
+        </div>
+
+        <div class="hero__meta">
+          <span>60–90 минут</span>
+          <span>Индивидуально</span>
+          <span>Москва и выезд</span>
+        </div>
+      </div>
+
+      <div class="hero__media">
+        <div class="hero__ring" aria-hidden="true"></div>
+        <div class="hero__media-frame">
+          <img src="assets/hero.webp" alt="Тибетская поющая чаша с гравировкой Древа жизни" fetchpriority="high">
+        </div>
+        <div class="hero__badge">
+          <b>8</b>
+          <span>лет практики<br>со звуком</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" aria-label="Практика в цифрах">
+    <div class="wrap" style="padding-inline:0">
+      <div class="stats__grid">
+        <div class="stats__item"><b>1 200+</b><span>проведённых сеансов</span></div>
+        <div class="stats__item"><b>8</b><span>лет практики</span></div>
+        <div class="stats__item"><b>4,9</b><span>средняя оценка</span></div>
+        <div class="stats__item"><b>90</b><span>минут глубокого покоя</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section--white" id="about">
+    <div class="wrap about__grid">
+      <div class="about__media reveal">
+        <img src="assets/shell.webp" alt="Спираль раковины наутилус — природный символ восстановления" loading="lazy">
+      </div>
+
+      <div class="about__content reveal">
+        <p class="eyebrow">О практике</p>
+        <h2 class="display-l">Звук, который<br>возвращает <span class="serif-italic">к себе</span></h2>
+
+        <p class="lead" style="margin-top:22px">
+          «Перезагрузка» — это не про громкие обещания. Это про состояние, в котором тело
+          перестаёт держать напряжение, дыхание становится глубже, а мысли — тише.
+        </p>
+        <p class="lead" style="margin-top:16px">
+          Мы работаем с тибетскими поющими чашами: их обертоны и вибрация мягко проходят
+          по телу, помогая снять мышечные зажимы и перевести нервную систему в режим восстановления.
+        </p>
+
+        <blockquote class="about__quote">
+          Спираль — естественный ритм восстановления: шаг за шагом, слой за слоем, обратно к центру.
+        </blockquote>
+
+        <ul class="about__list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>
+            </svg>
+            <div>
+              <b>Глубокая релаксация</b>
+              <p>Мягкое снижение уровня стресса и возвращение качества сна.</p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path d="M3 15c3-6 6 6 9 0s6-6 9 0"/><path d="M3 9c3-6 6 6 9 0s6-6 9 0" opacity=".5"/>
+            </svg>
+            <div>
+              <b>Работа с телом</b>
+              <p>Вибрация помогает снять зажимы в спине, плечах и шее.</p>
+            </div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/>
+            </svg>
+            <div>
+              <b>Бережно и без усилий</b>
+              <p>Никаких резких движений — только звук, дыхание и присутствие.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATS -->
+  <section class="section section--ivory" id="formats">
+    <div class="wrap">
+      <div class="services__head">
+        <div class="section-head reveal">
+          <p class="eyebrow">Форматы</p>
+          <h2 class="display-l">Выберите свою<br>глубину погружения</h2>
+        </div>
+        <p class="lead reveal" style="max-width:360px">
+          Каждый сеанс собирается под ваш запрос — от короткого расслабления
+          до полной телесной практики.
+        </p>
+      </div>
+
+      <div class="services__grid">
+        <article class="card reveal">
+          <span class="card__num">01</span>
+          <h3>Знакомство<br>со звуком</h3>
+          <p>Первый сеанс с чашами: мягкое расслабление, дыхание и настройка на практику.</p>
+          <div class="card__foot"><b>6 500 ₽</b><span>60 мин</span></div>
+        </article>
+
+        <article class="card card--accent reveal">
+          <span class="card__tag">Хит</span>
+          <span class="card__num">02</span>
+          <h3>Звуковой<br>массаж</h3>
+          <p>Полный сеанс: чаши на теле и вокруг, глубокое снятие напряжения и тишина в конце.</p>
+          <div class="card__foot"><b>9 000 ₽</b><span>90 мин</span></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="card__num">03</span>
+          <h3>Звук<br>и тело</h3>
+          <p>Чаши плюс телесная практика: проработка спины и плеч, растяжение, вибрация.</p>
+          <div class="card__foot"><b>11 000 ₽</b><span>120 мин</span></div>
+        </article>
+
+        <article class="card reveal">
+          <span class="card__num">04</span>
+          <h3>Парная<br>сессия</h3>
+          <p>Два человека рядом: синхронные чаши, общее дыхание и спокойствие на двоих.</p>
+          <div class="card__foot"><b>14 000 ₽</b><span>90 мин</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section section--navy" id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Как проходит</p>
+        <h2 class="display-l">Четыре шага<br>к внутренней тишине</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <b>01</b>
+          <h3>Разговор</h3>
+          <p>Короткая беседа о вашем состоянии и запросе. Выбираем формат и настрой.</p>
+        </div>
+        <div class="step reveal">
+          <b>02</b>
+          <h3>Дыхание</h3>
+          <p>Мягкое расслабление тела, тёплый свет, плед. Вы просто ложитесь и выдыхаете.</p>
+        </div>
+        <div class="step reveal">
+          <b>03</b>
+          <h3>Звук</h3>
+          <p>Чаши звучат рядом и на теле. Вибрация проходит глубже, чем слышит ухо.</p>
+        </div>
+        <div class="step reveal">
+          <b>04</b>
+          <h3>Тишина</h3>
+          <p>Несколько минут покоя без слов — чтобы тело запомнило это состояние.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section section--ivory" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Атмосфера</p>
+        <h2 class="display-l">Инструменты,<br>которые звучат веками</h2>
+      </div>
+
+      <div class="gallery">
+        <button class="gallery__tall reveal" data-lightbox="assets/bowl1-full.webp" aria-label="Открыть фото чаши">
+          <img src="assets/bowl1.webp" alt="Чаша с гравировкой Древа жизни" loading="lazy">
+        </button>
+        <button class="gallery__sq reveal" data-lightbox="assets/bowl2-full.webp" aria-label="Открыть фото чаши">
+          <img src="assets/bowl2.webp" alt="Внутренняя гравировка чаши — мандала" loading="lazy">
+        </button>
+        <button class="gallery__sq reveal" data-lightbox="assets/bowl3-full.webp" aria-label="Открыть фото чаши">
+          <img src="assets/bowl3.webp" alt="Серебристая чаша с мандалой" loading="lazy">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section section--white" id="reviews">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Отзывы</p>
+        <h2 class="display-l">Что говорят<br>после сеанса</h2>
+      </div>
+
+      <div class="quotes">
+        <blockquote class="quote reveal">
+          <p>«Впервые за долгое время я просто перестала думать. Вышла как из другой жизни — медленно, спокойно, с ясной головой».</p>
+          <footer><cite>Анна, 34</cite></footer>
+        </blockquote>
+        <blockquote class="quote reveal">
+          <p>«Спина перестала ныть уже к концу сеанса. А звук — будто тебя изнутри вымывают от всего лишнего».</p>
+          <footer><cite>Михаил, 41</cite></footer>
+        </blockquote>
+        <blockquote class="quote reveal">
+          <p>«Хожу раз в две недели, как к врачу. Только после этого врач — это про тишину, а не про таблетки».</p>
+          <footer><cite>Ирина, 29</cite></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--ivory" id="faq">
+    <div class="wrap faq">
+      <div class="section-head reveal">
+        <p class="eyebrow">Вопросы</p>
+        <h2 class="display-l">Перед первым<br>сеансом</h2>
+        <p class="lead" style="margin-top:22px">
+          Не нашли ответ? Напишите — расскажу всё, что важно знать.
+        </p>
+      </div>
+
+      <div class="faq__list reveal">
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">Нужно ли что-то знать о чашах заранее?<i></i></button>
+          <div class="faq__a"><p>Нет. Поющие чаши — это акустический инструмент, а не ритуал с правилами. Достаточно прийти, лечь и позволить звуку звучать. Всё остальное сделает вибрация.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">Что взять с собой?<i></i></button>
+          <div class="faq__a"><p>Только удобную одежду, в которой комфортно лежать. Плед, маты, подушки и вода уже есть. Носки лучше взять свои — в зале прохладно.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">Есть ли противопоказания?<i></i></button>
+          <div class="faq__a"><p>Звуковой массаж не заменяет медицинскую помощь. При эпилепсии, кардиостимуляторе, беременности и острых состояниях нужна консультация врача — напишите, обсудим индивидуально.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">Сколько сеансов нужно?<i></i></button>
+          <div class="faq__a"><p>Эффект чувствуется уже после первого. Для устойчивого результата — курс из 4–6 сеансов раз в 1–2 недели. Но это всегда ваш выбор, без обязательств.</p></div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">Можно ли прийти парой?<i></i></button>
+          <div class="faq__a"><p>Да, есть парный формат — два человека рядом, синхронные чаши и общее пространство. Хороший вариант для пары или близкого человека.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section contact" id="booking">
+    <div class="wrap contact__grid">
+      <div class="reveal">
+        <p class="eyebrow">Запись</p>
+        <h2 class="display-l">Подарите себе<br>час тишины</h2>
+        <p class="lead" style="margin-top:22px;color:rgba(244,241,234,.66);max-width:42ch">
+          Оставьте контакты — свяжусь в течение дня, помогу выбрать формат
+          и подберу удобное время.
+        </p>
+
+        <dl class="contact__info">
+          <div>
+            <dt>Телефон</dt>
+            <dd><a href="tel:+79990000000">+7 (999) 000-00-00</a></dd>
+          </div>
+          <div>
+            <dt>Студия</dt>
+            <dd>Москва, ул. Примерная, 12</dd>
+          </div>
+          <div>
+            <dt>Ежедневно</dt>
+            <dd>10:00 — 21:00</dd>
+          </div>
+        </dl>
+      </div>
+
+      <form class="form reveal" id="bookingForm" novalidate>
+        <div class="form__body">
+          <h3>Записаться на сеанс</h3>
+          <p>Отвечу лично, без рассылок и звонков-роботов.</p>
+
+          <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
+          </div>
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="field">
+            <label for="format">Формат</label>
+            <select id="format" name="format">
+              <option>Помогите выбрать</option>
+              <option>Знакомство со звуком · 60 мин</option>
+              <option>Звуковой массаж · 90 мин</option>
+              <option>Звук и тело · 120 мин</option>
+              <option>Парная сессия · 90 мин</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Комментарий</label>
+            <textarea id="msg" name="msg" rows="2" placeholder="Удобные дни, запрос, вопросы"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--gold">Отправить заявку</button>
+          <p class="form__note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+        </div>
+
+        <div class="form__ok" role="status">
+          <b>Заявка принята</b>
+          <span>Свяжусь с вами в течение дня, чтобы подтвердить время.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <a href="#top" class="brand">
+        <img src="assets/mark.png" alt="" style="width:40px">
+        <span class="brand__text">
+          <b>Твоя перезагрузка</b>
+          <span>звук · тело · тишина</span>
+        </span>
+      </a>
+      <nav class="footer__nav" aria-label="Навигация в подвале">
+        <a href="#about">О практике</a>
+        <a href="#formats">Форматы</a>
+        <a href="#process">Как проходит</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 ТВОЯ ПЕРЕЗАГРУЗКА. Звуковой массаж тибетскими чашами.</span>
+      <span>Не является медицинской услугой · Москва</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">×</button>
+  <img src="" alt="">
+</div>
+
+<script>
+(function(){
+  var header = document.getElementById('header');
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+
+  function onScroll(){
+    header.classList.toggle('header--solid', window.scrollY > 40);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('is-open');
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq__item').forEach(function(item){
+    var btn = item.querySelector('.faq__q');
+    var panel = item.querySelector('.faq__a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.faq__item.is-open').forEach(function(other){
+        other.classList.remove('is-open');
+        other.querySelector('.faq__a').style.maxHeight = '';
+        other.querySelector('.faq__q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('is-open');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // Reveal
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  // Lightbox
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('[data-lightbox]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      lbImg.src = btn.getAttribute('data-lightbox');
+      lbImg.alt = btn.querySelector('img').alt;
+      lb.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb(){
+    lb.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.getElementById('lightboxClose').addEventListener('click', closeLb);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLb(); });
+
+  // Form
+  var form = document.getElementById('bookingForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = form.querySelector('#name');
+    var phone = form.querySelector('#phone');
+    var valid = true;
+    [name, phone].forEach(function(f){
+      if(!f.value.trim()){ f.style.borderColor = '#C6A878'; valid = false; }
+    });
+    if(!valid) return;
+    form.classList.add('is-sent');
+  });
+})();
+</script>
+</body>
+</html>
